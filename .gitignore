@@ -1,0 +1,15 @@
+config.md
+brand-dna.md
+assets/default-person.*
+assets/default-ip.*
+assets/my-*.*
+custom-styles/*
+!custom-styles/README.md
+.env*
+__pycache__/
+*.pyc
+.DS_Store
+covers_output/
+tmp/
+*.local.*
+*.zip
