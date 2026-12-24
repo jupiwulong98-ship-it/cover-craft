@@ -1,47 +1,37 @@
 ---
 name: cover-craft
-description: 为小红书、抖音、公众号、B站制作封面。看图选模板，拟两套大字，拆解参考图并原创换题，支持默认人像或 IP、生成与精修、旧图诊断、信息流预览和纯提示词交付。
+description: 封面导演。根据选题、标题或稿件制作小红书、抖音、公众号和 B 站封面。支持看九宫格点选风格、AI 自动选风格、用本人照片出图、只写生图提示词，以及检查和精修已有封面。
 ---
 
-# CoverCraft V2
+# 封面导演
 
-所有相对路径以本 Skill 所在目录为准。本次指定覆盖本地默认。只读选中的母版，跳过已确认的问题。
+默认交付一张成图。所有资源路径相对于本 Skill 目录，如有本地 `config.md` 就读取偏好，本次要求优先。只看样图、只写提示词或只诊断时，做到用户要求的这一步就停。
 
-## 首次约 20 秒配置
+## 取得选题和风格
 
-有 config.md 就核对所选图片仍可读。否则只问一次“以后默认用真人照、原创 IP，还是不露脸？出图自动选工具，还是只拿提示词？”允许跳过。用户同意保存后，按[配置样例](config.example.md)写 config.md，真人与 IP 分别保存至 assets/default-person.png、assets/default-ip.png。只转码副本，不覆盖未授权的原图。09、10 不加载人像。公开样图里的脸永远不能当作用户默认脸。
+- 从上下文、标题或稿件提取本期内容。缺选题才问“这期讲什么？发一句话或整篇稿子都行。”有平台要求按[平台画幅](references/platform-safezones.md)安排，其余默认 3:4。
+- **看图点选**。用户只想浏览时展示[九宫格](showcase/template-gallery.png)，点号后沿用已给的选题。用户要自己挑时只问风格编号。已指定编号、名称或明确的画面特征，直接采用。
+- **自动选择**。用户交给 AI 时，按下表选最能说明选题的一种，直接制作。只给选题要求出图时，沿用本地选风格偏好，未配置则自动选择。只在用户明确要求多张或对比时增加数量。
+- 首次无可用人像时，顺带建议“想让封面里的人像你，可以发一张清晰正脸照，也可以直接做。”不要为此单独停下来等回复。
 
-## 第 1 步　看图选风格，同时独立给 A/B 大字
+| 风格与制作方法 | 适合的内容 | 样图 |
+|---|---|---|
+| [01 深色大字风](references/styles/01-bold-type.md) | 纠错、观点、避坑 | [原图](showcase/01_bold_type.png) |
+| [02 产品展示风](references/styles/02-product-shot.md) | 产品、工具、开箱 | [原图](showcase/02_product_shot.png) |
+| [03 海报拼贴风](references/styles/03-paper-collage.md) | 选题、灵感、资料整理 | [原图](showcase/03_paper_collage.png) |
+| [04 微缩场景风](references/styles/04-miniature-scene.md) | 拍摄、搭建、复杂制作过程 | [原图](showcase/04_miniature_scene.png) |
+| [05 实体巨字风](references/styles/05-giant-letters.md) | 动手教程、工具开发、从零做成品 | [原图](showcase/05_giant_letters.png) |
+| [06 电影剧照风](references/styles/06-film-still.md) | 悬念、故事、风险提醒 | [原图](showcase/06_film_still.png) |
+| [07 超现实创意风](references/styles/07-surreal.md) | 突破限制、跨界、新奇能力 | [原图](showcase/07_surreal.png) |
+| [08 杂志人像风](references/styles/08-editorial.md) | 人物、经验、生活方式 | [原图](showcase/08_editorial.png) |
+| [09 真人漫画风](references/styles/09-photo-comic.md) | 技能反差、创作演示、轻松教程 | [原图](showcase/09_photo_comic.png) |
 
-先展示下图，必要时把本地文件作为图片发给用户。按[文案方法](references/hook-copywriting.md)提供 A 痛点、B 成品两组逐行大字，与编号自由组合。只问“选哪个编号和哪套大字？也可以发参考图。”可选两个编号对比。图片打不开就给下表的单图链接。
+## 选定后直接制作
 
-![看图点号](showcase/template-gallery.png)
+1. 只读所选风格的制作方法。结合[封面大字](references/hook-copywriting.md)和[人物与材质](references/anti-ai-plastic.md)，自行确定一组文字、动作、服装、场景、道具、配色和排版。按当期内容改写示例，用户指定的字逐字保留。无需用户挑文案、确认构图或看画面方案。
+2. 人像按本次授权的照片、本地 `config.md` 中已授权且可读的肖像、虚构成年人物的顺序选用。明确不要用本人照时跳过照片。没有照片也能生成写实人像，说明人物为虚构。若明确要求必须是本人却缺图，才请对方补一张。只有明确要求记住时才按[本地偏好](config.example.md)保存。
+3. 样图仅供看风格，不能作为人物素材或生图附件。上传本人照时将它放在第一张，仅用于保持身份。其余授权的产品图、作品或截图逐张说明用途，按实际附件顺序编号。无附件就去掉图号。对外部封面不提供版式复刻，保留选题并从内置风格设计。
+4. 将画幅、身份来源、视觉重点、各行原文和位置写进一段可执行提示词。只给提示词时交付这段文字和必要的附件顺序。出图时优先用已授权、能接收所需附件的原生图像工具，核对图片确实传入。指定工具不可用时说明限制，不擅自换服务。仅在明确允许接口、费用和素材外发时使用[接口脚本](scripts/render_cover.py)，先运行 `python3 scripts/render_cover.py --check`，再以 `--provider` 指定已授权服务，传入 `--prompt-file`、`--aspect`、`--out`，按需重复 `--image`。无可用工具则提供提示词并说明未出图。
+5. 实看原图与缩图，按[质检清单](references/qa-checklist.md)检查、修正。展示最终图片和文件位置，简述所用风格及未解决的问题。按需提供提示词或[信息流预览](README.md#信息流预览)。修改时保留用户已认可的部分。未经授权不发布。
 
-| 编号与母版 | 类型 | 画面 | 样图 |
-|---|---|---|---|
-| [01 巨物近景破框风](references/styles/01-close-up-prop.md) | 强互动真人 | 把手机递到观众手边，先看成品，再看是谁做的。 | [看大图](showcase/01_close_up_prop.png) |
-| [02 实景画面指点风](references/styles/02-screen-pointer.md) | 强互动真人 | 用指尖落点告诉观众，具体要看哪一帧。 | [看大图](showcase/02_screen_pointer.png) |
-| [03 案例阵列震撼风](references/styles/03-grid-wall.md) | 强互动真人 | 成排案例向远处收拢，让人看见素材规模。 | [看大图](showcase/03_grid_wall.png) |
-| [04 撕纸拼贴杂志风](references/styles/04-torn-collage.md) | 强互动真人 | 双手举起两版稿子，纸面的破口把前后差异连起来。 | [看大图](showcase/04_torn_collage.png) |
-| [05 微缩工坊大片风](references/styles/05-miniature-workshop.md) | 强互动真人 | 把抽象的剪辑动作变成指尖可以移动的一格胶片。 | [看大图](showcase/05_miniature_workshop.png) |
-| [06 实体巨字工坊风](references/styles/06-giant-3d-word.md) | 固定系列 | 真人在木桌上装配一座巨型单词，观众能看出重量。 | [看大图](showcase/06_giant_3d_word.png) |
-| [07 顶部双行网格风](references/styles/07-top-banner-grid.md) | 固定系列 | 每期固定标题基线，桌上的作品随主题变化。 | [看大图](showcase/07_top_banner_grid.png) |
-| [08 IP 闯入实景风](references/styles/08-ip-in-reality.md) | 固定系列 | 让一个手掌大的原创角色在真实键盘上处理废稿。 | [看大图](showcase/08_ip_in_reality.png) |
-| [09 极客黑底攻略风](references/styles/09-geek-dark-guide.md) | 不露脸攻略 | 白、绿、橘三行依次说清工具、起点和教程深度。 | [看大图](showcase/09_geek_dark_guide.png) |
-| [10 实证红圈批注风](references/styles/10-proof-annotation.md) | 不露脸攻略 | 一支红笔把视线从问题引到真正变化的那个数。 | [看大图](showcase/10_proof_annotation.png) |
-
-按数字扫描 [custom-styles](custom-styles/README.md)，从 11 起补列用户模板。用户直接发参考图时走[爆款版式拆解](references/reverse-engineer.md)，无需重复选内置编号。旧稿诊断先看实际缩图。
-
-## 第 2 步　确认画面
-
-读取选中母版、[材质与互动](references/anti-ai-plastic.md)和[安全区](references/platform-safezones.md)。把选定文字逐行放进引号，明确画幅、空间、动作和禁止改动项。图1、图2按母版指定用途绑定，未提供的可选素材删去对应指令并重编号。缺关键实证时先索取脱敏素材，不能虚构数据。范例里的数字和品牌承诺不自动沿用。
-
-## 第 3 步　按可用能力出图
-
-1. 优先选当前环境可用且支持所需参考图的原生工具，例如 Antigravity、Codex image_gen 或已连接的 Claude Code 图像工具。确认输入图已实际附上。遵守用户指定的工具与授权范围。
-2. 允许使用接口时运行 `python3 scripts/render_cover.py --check`。确认服务、费用及素材外发权限后，执行 `python3 scripts/render_cover.py --prompt-file prompt.txt --aspect 3:4 --image assets/default-person.png --out covers_output/draft.png`。按图序重复 --image，无图时省略。检查返回文件尺寸和比例。
-3. 工具不可用、无授权或指定纯提示词时，交付一段可直接粘贴的完整提示词、上传顺序、画幅与逐字标题。不要声称已出图。用户回传图片后继续质检。
-
-## 第 4 步　实看、精修、交付
-
-按[六项质检](references/qa-checklist.md)看原图与缩略图。有问题用初稿和原始参考图定向精修，最多两轮。运行 `python3 scripts/preview_feed.py --platform xhs --cover covers_output/draft.png --safezone --out-dir covers_output/check`，通过重复 --cover 对照最多四张。检查截图或打开 HTML；这是手机界面模拟。返回图片、最终大字、提示词、预览路径、六项结果与精修次数，明确未验证项。未经授权不发布。
+如用户已在本机建立自己的原创风格，按需读取[自定义目录](custom-styles/README.md)。

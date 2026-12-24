@@ -1,8 +1,7 @@
 config.md
 brand-dna.md
-assets/default-person.*
-assets/default-ip.*
-assets/my-*.*
+assets/*
+!assets/.gitkeep
 custom-styles/*
 !custom-styles/README.md
 .env*

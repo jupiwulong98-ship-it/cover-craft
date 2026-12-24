@@ -1,48 +1,50 @@
-# CoverCraft V2 · 看图选封面
+# 封面导演
 
-把选题和编号一起发给助手，例如“用 04 做一期 AI 剪辑教程，先给两套大字”。也可以只发选题，看完图再点号。
+**给一句选题，做一张封面。** 你可以看图选风格，也可以把选择交给 AI。标题、场景、动作和排版由 AI 设计。
 
-![十款模板总览](showcase/template-gallery.png)
+作者 **橘皮Juuip** · [九张高清样图](showcase/README.md) · [个人与自媒体创作许可](LICENSE)
 
-| 编号与母版 | 类型 | 画面 | 样图 |
-|---|---|---|---|
-| [01 巨物近景破框风](references/styles/01-close-up-prop.md) | 强互动真人 | 把手机递到观众手边，先看成品，再看是谁做的。 | [看大图](showcase/01_close_up_prop.png) |
-| [02 实景画面指点风](references/styles/02-screen-pointer.md) | 强互动真人 | 用指尖落点告诉观众，具体要看哪一帧。 | [看大图](showcase/02_screen_pointer.png) |
-| [03 案例阵列震撼风](references/styles/03-grid-wall.md) | 强互动真人 | 成排案例向远处收拢，让人看见素材规模。 | [看大图](showcase/03_grid_wall.png) |
-| [04 撕纸拼贴杂志风](references/styles/04-torn-collage.md) | 强互动真人 | 双手举起两版稿子，纸面的破口把前后差异连起来。 | [看大图](showcase/04_torn_collage.png) |
-| [05 微缩工坊大片风](references/styles/05-miniature-workshop.md) | 强互动真人 | 把抽象的剪辑动作变成指尖可以移动的一格胶片。 | [看大图](showcase/05_miniature_workshop.png) |
-| [06 实体巨字工坊风](references/styles/06-giant-3d-word.md) | 固定系列 | 真人在木桌上装配一座巨型单词，观众能看出重量。 | [看大图](showcase/06_giant_3d_word.png) |
-| [07 顶部双行网格风](references/styles/07-top-banner-grid.md) | 固定系列 | 每期固定标题基线，桌上的作品随主题变化。 | [看大图](showcase/07_top_banner_grid.png) |
-| [08 IP 闯入实景风](references/styles/08-ip-in-reality.md) | 固定系列 | 让一个手掌大的原创角色在真实键盘上处理废稿。 | [看大图](showcase/08_ip_in_reality.png) |
-| [09 极客黑底攻略风](references/styles/09-geek-dark-guide.md) | 不露脸攻略 | 白、绿、橘三行依次说清工具、起点和教程深度。 | [看大图](showcase/09_geek_dark_guide.png) |
-| [10 实证红圈批注风](references/styles/10-proof-annotation.md) | 不露脸攻略 | 一支红笔把视线从问题引到真正变化的那个数。 | [看大图](showcase/10_proof_annotation.png) |
+![封面导演的九种风格，按从左到右、从上到下的顺序编号 01 至 09](showcase/template-gallery.png)
 
-01–05 侧重真人动作，06–08 适合系列主页，09–10 适合不露脸教程。样图展示构图，07 的效率说法和 10 的对比数字仅供演示，不代表实测收益。请换成自己能核实的内容。样图中的人物仅供选型。
+## 第一次用
 
-## 四种上手方式
+在 GitHub 仓库首页点击 **Code → Download ZIP** 并解压，把含有 `SKILL.md` 的文件夹从 `cover-craft-main` 改名为 `cover-craft`。根据你使用的工具，把整个文件夹放到项目中对应的位置，重新打开项目或新会话。
 
-1. **Antigravity**　将解压后的 cover-craft 文件夹放到项目的 `.agent/skills/`，重新打开项目，输入“用 cover-craft 给这篇稿子做封面”。有原生生图能力时可直接生成。
-2. **Codex**　把整个文件夹放入项目 `.agents/skills/`，重新打开会话，输入“用 $cover-craft 做 01 和 04 对比”。当前会话能使用图像工具时再上传授权照片。
-3. **Claude Code**　放进项目 `.claude/skills/`，输入 `/cover-craft` 和选题。可使用已连接的图像工具或已授权的 [接口脚本](scripts/render_cover.py)。
-4. **即梦 / 豆包**　无需安装。点上表母版，复制“完整高质量范例提示词”，替换引号中的大字和场景，按提示上传自己的图，选择 3:4。也可让助手“只给提示词”。没有图2时删掉对应描述。
+| 工具 | 放在哪里 | 可以直接这样说 |
+|---|---|---|
+| Codex | `.agents/skills/cover-craft/` | 用 $cover-craft 做一张封面，讲如何一个人拍电影，风格你定。 |
+| Claude Code | `.claude/skills/cover-craft/` | /cover-craft 用 05 做一期手搓 APP 的教程。 |
+| Antigravity | `.agent/skills/cover-craft/` | 用封面导演给这篇稿子做封面，先让我看九宫格。 |
 
-如果客户端没有自动发现 Skill，直接打开文件夹，让助手按 [SKILL.md](SKILL.md) 执行。首次约 20 秒选择真人照、原创 IP 或不露脸，按需保存[本地偏好](config.example.md)。工具可用性和费用取决于所选服务。
+没有自动识别时，让助手读取 [SKILL.md](SKILL.md) 并按其中的流程操作。直接用生图软件的读者也可以打开[风格目录](showcase/README.md)，复制对应示例，换成自己的主题和文字。
 
-## 爆款版式复刻
+## 三种说法
 
-发参考图并说“拆解大字行数和人物占比，换成我自己的选题和照片”。助手只提炼布局、光影和阅读顺序，替换原作者的肖像、文案和素材。想长期复用，再说“存为我的模板”，编号从 11 开始。详见[拆解方法](references/reverse-engineer.md)。
+- **自己选**　“先让我看九种风格。” 看完回复“用 03，这期讲新手怎么找选题。”
+- **让 AI 选**　“这是我的口播稿，做一张抖音主页封面。” 附上稿子即可。
+- **只拿提示词**　“用 06 表现声音被冒用的风险，只给生图提示词。”
 
-## 手机信息流模拟
+想让画面里的人像你，建议附一张光线均匀、五官清楚的正脸照。不传也能用，默认设计虚构人物。样图中的作者肖像仅供展示。想长期沿用自己的照片，可按[配置示例](config.example.md)在本地保存。
 
-在解压后的 cover-craft 目录使用 Python 3.10 或更新版本运行以下命令。打开输出的 feed_preview.html 切换平台与安全线。本机有兼容浏览器时另存 PNG。最多重复四次 --cover，可把两版放在同一页面比较。模拟图仅供检查，上传前仍需核对客户端裁切。
+选好风格就直接做，默认出一张。可以指定封面上的原文，也可以拿到图后继续说“只把第二行改成拍大片”。默认竖版 3:4，横版请说明平台或画幅。
+
+## 需要什么工具
+
+Skill 提供设计方法和提示词。实际出图需要当前助手能调用图像生成工具。使用本人照还需要工具支持图片输入。没有生图能力时会拿到可直接使用的提示词。模型可用性、价格和图片处理方式由所用服务决定。
+
+可选的 [Python 接口脚本](scripts/render_cover.py) 支持 Gemini、OpenAI、火山方舟和兼容接口。用 Python 3.10 或更新版本运行 `python3 scripts/render_cover.py --check` 可检查本地环境变量配置，不发起生图。请勿把密钥、私人照片或个人配置提交到仓库。
+
+## 信息流预览
+
+[小红书双列](showcase/preview/feed_preview_xhs.png) · [抖音主页](showcase/preview_douyin/feed_preview_douyin.png)
+
+在 Skill 目录运行下列命令，打开生成的 `feed_preview.html` 切换平台和安全线。预览中的账号、数据和界面均为模拟，发布前请在客户端核对裁切。
 
 ```bash
-python3 scripts/preview_feed.py --platform xhs --cover showcase/04_torn_collage.png --safezone --out-dir covers_output/xhs
-python3 scripts/preview_feed.py --platform douyin --cover showcase/06_giant_3d_word.png --out-dir covers_output/douyin
+python3 scripts/preview_feed.py --platform xhs --cover showcase/04_miniature_scene.png --title "一个人怎么拍出追车戏" --safezone --out-dir covers_output/xhs
+python3 scripts/preview_feed.py --platform douyin --cover showcase/05_giant_letters.png --title "从想法到第一个 APP" --out-dir covers_output/douyin
 ```
 
-[小红书双列示例](showcase/preview/feed_preview_xhs.png) · [抖音主页示例](showcase/preview_douyin/feed_preview_douyin.png)
+## 分享和授权
 
-## 公开包检查
-
-运行 `python3 scripts/package_release.py --check-only` 审计公开清单、敏感词和本地链接。运行 `python3 scripts/package_release.py --out tmp/cover-craft-public.zip` 输出带 cover-craft 顶层目录的压缩包。脚本只收公开文件。图片内容和使用权仍需人工核对，切勿直接压缩工作目录。使用范围见[许可](LICENSE)。
+欢迎直接分享本仓库链接。个人与自媒体创作可免费使用，禁止转售、打包进付费课程或盗用样图肖像，详见[许可](LICENSE)。如需从本地打包，运行 `python3 scripts/package_release.py --out tmp/cover-craft.zip`，仅收录公开清单内的文件。

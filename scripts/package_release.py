@@ -16,20 +16,18 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SLUGS = (
-    "close-up-prop", "screen-pointer", "grid-wall", "torn-collage",
-    "miniature-workshop", "giant-3d-word", "top-banner-grid", "ip-in-reality",
-    "geek-dark-guide", "proof-annotation",
+    "bold-type", "product-shot", "paper-collage", "miniature-scene",
+    "giant-letters", "film-still", "surreal", "editorial", "photo-comic",
 )
 PUBLIC = {
     "LICENSE", "README.md", "SKILL.md", ".gitignore", "config.example.md",
     "assets/.gitkeep", "custom-styles/README.md", "showcase/README.md",
-    "showcase/template-gallery.png", "showcase/preview/feed_preview.html",
-    "showcase/preview/feed_preview_xhs.png", "showcase/preview_douyin/feed_preview.html",
+    "showcase/template-gallery.png", "agents/openai.yaml",
+    "showcase/preview/feed_preview_xhs.png",
     "showcase/preview_douyin/feed_preview_douyin.png",
     "scripts/render_cover.py", "scripts/preview_feed.py", "scripts/package_release.py",
     "references/anti-ai-plastic.md", "references/hook-copywriting.md",
     "references/platform-safezones.md", "references/qa-checklist.md",
-    "references/reverse-engineer.md",
 }
 for number, slug in enumerate(SLUGS, 1):
     PUBLIC.add(f"references/styles/{number:02}-{slug}.md")

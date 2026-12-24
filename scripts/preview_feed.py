@@ -75,7 +75,7 @@ def build_html(
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CoverCraft 真机信息流模拟验收器</title>
+<title>封面导演 · 信息流预览</title>
 <style>
   :root {{
     --bg: #0f1115;
@@ -551,8 +551,8 @@ def build_html(
 <body>
   <div class="header">
     <div class="brand">
-      <h1>CoverCraft 真机信息流模拟验收器</h1>
-      <p>实时检测小图 1 秒可读性、竞品同框抢眼度与平台裁切安全区</p>
+      <h1>封面导演 · 信息流预览</h1>
+      <p>检查缩图和裁切效果。界面、账号与互动数据仅作模拟。</p>
     </div>
     <div class="controls">
       <button class="tab" data-p="xhs">小红书双列 (3:4)</button>
@@ -571,14 +571,14 @@ def build_html(
       <div class="screen" id="phoneScreen"></div>
     </div>
     <div class="inspector">
-      <h2>小图验收 4 步快查</h2>
+      <h2>缩图检查</h2>
       <ul class="checklist">
-        <li><strong>1. 退后半米扫一眼：</strong>在双列/宫格里，你的主大字能不能在 0.8 秒内比隔壁竞品更先被读出来？</li>
-        <li><strong>2. 打开红线透视：</strong>核心字与人脸是否全部落在虚线安全区内部，没有贴边或被裁切？</li>
-        <li><strong>3. 查去 AI 味质感：</strong>缩小后是否像真实摄影/平面设计，而非廉价发光贴纸？</li>
-        <li><strong>4. 标题与封面分工：</strong>封面主字抓眼球，底部卡片标题补细节，两者不重复啰嗦。</li>
+        <li><strong>1. 看标题</strong>　缩到双列或九宫格后，能一眼读懂吗？</li>
+        <li><strong>2. 看裁切</strong>　打开安全线，检查标题和五官是否完整。</li>
+        <li><strong>3. 看细节</strong>　手指、道具和光影是否自然？</li>
+        <li><strong>4. 看文案</strong>　作品标题能为封面补充哪些信息？</li>
       </ul>
-      <h2>本次待选候选图</h2>
+      <h2>本次封面</h2>
       <div class="thumb-strip" id="thumbStrip"></div>
     </div>
   </div>
@@ -590,6 +590,7 @@ const AUTHOR = {json.dumps(safe_author, ensure_ascii=False)};
 let currentPlatform = {json.dumps(default_platform)};
 
 const PEERS = [
+  {{ title: "窗边自然光怎么拍人像", author: "小光圈", likes: "2136", bg: "linear-gradient(155deg,#245756,#1e3130)", text: "窗边人像\\n自然光拍摄" }},
   {{ title: "坚持早起30天，身体发生了什么真实变化", author: "林间日记", likes: "1.2万", bg: "linear-gradient(155deg,#d8c8b6,#8f7a68)", text: "早起 30 天\\n真实记录" }},
   {{ title: "打工人租房改造：800块把出租屋变咖啡角", author: "软装阿宁", likes: "8642", bg: "linear-gradient(155deg,#334155,#1e293b)", text: "800 元改造\\n出租屋实拍" }},
   {{ title: "2026 必装的 5 个免费效率插件合集", author: "效率研究所", likes: "5310", bg: "linear-gradient(155deg,#1f2937,#4b5563)", text: "5 个效率神器\\n亲测免费" }},
@@ -644,7 +645,7 @@ function renderXhs() {{
   if (COVERS[2]) cards.push(mineCardXhs(COVERS[2], 2));
   else cards.push(peerCardXhs(PEERS[2]));
   if (COVERS[3]) cards.push(mineCardXhs(COVERS[3], 3));
-  else cards.push(peerCardXhs(PEERS[0]));
+  else cards.push(peerCardXhs(PEERS[3]));
   if (COVERS.length >= 3) cards.push(peerCardXhs(PEERS[0]));
   return `
     <div class="statusbar"><span>11:20</span><span>5G 100%</span></div>
@@ -660,11 +661,11 @@ function renderDouyin() {{
       <div class="media-box dy-cell">
         <span class="mine-pill">${{c.label}}</span>
         <img src="${{c.uri}}" alt="${{c.label}}" />
-        <div class="dy-likes">▶ 实测中</div>
+        <div class="dy-likes">▶ 预览</div>
         <div class="sz"><div class="sz-margin"><span class="sz-badge">3:4 主页框</span></div></div>
       </div>
     `),
-    ...PEERS.slice(0, Math.max(3, 6 - COVERS.length)).map(p => `
+    ...PEERS.slice(0, 6 - COVERS.length).map(p => `
       <div class="media-box dy-cell">
         <div class="peer-art" style="background:${{p.bg}};font-size:12px;">${{p.text.replace("\\n","<br/>")}}</div>
         <div class="dy-likes">▶ ${{p.likes}}</div>
@@ -832,7 +833,7 @@ def main() -> int:
     parser.add_argument("--platform", choices=["xhs", "douyin", "wechat", "bilibili"], default="xhs")
     parser.add_argument("--cover", action="append", required=True, help="Cover image path (1-4 images)")
     parser.add_argument("--label", action="append", default=[], help="Optional label per cover (e.g. 版本A)")
-    parser.add_argument("--title", default="实测 30 天总结：换掉老封面后点击率的变化", help="Simulated post title")
+    parser.add_argument("--title", default="作品标题预览", help="Simulated post title")
     parser.add_argument("--author", default="创作者预览", help="Simulated account name")
     parser.add_argument("--safezone", action="store_true", help="Enable safe-zone redline overlay by default")
     parser.add_argument("--no-screenshot", action="store_true", help="Skip headless browser PNG screenshot")
@@ -845,7 +846,7 @@ def main() -> int:
         if not p.is_file():
             print(json.dumps({"ok": False, "error": f"Cover image not found: {p}"}, ensure_ascii=False))
             return 2
-        default_lbl = f"方案 {'ABCD'[idx]}"
+        default_lbl = "封面" if len(args.cover) == 1 else f"封面 {idx + 1}"
         lbl = args.label[idx] if idx < len(args.label) else default_lbl
         covers.append({"label": html.escape(lbl), "uri": to_data_uri(p)})
 

@@ -169,7 +169,7 @@ def download_bytes(url: str, timeout: int = 120) -> bytes:
 def generate_gemini(prompt: str, images: list[Path], aspect: str, model: str) -> bytes:
     api_key = os.environ["GEMINI_API_KEY"].strip()
     base = os.environ.get("GEMINI_API_BASE", "https://generativelanguage.googleapis.com").rstrip("/")
-    url = f"{base}/v1beta/models/{model}:generateContent?key={api_key}"
+    url = f"{base}/v1beta/models/{model}:generateContent"
 
     parts: list[dict[str, Any]] = []
     for idx, img in enumerate(images, start=1):
@@ -193,7 +193,7 @@ def generate_gemini(prompt: str, images: list[Path], aspect: str, model: str) ->
             },
         },
     }
-    data = http_json(url, payload, headers={})
+    data = http_json(url, payload, headers={"x-goog-api-key": api_key})
     for cand in data.get("candidates", []):
         for part in cand.get("content", {}).get("parts", []):
             inline = part.get("inlineData") or part.get("inline_data")
@@ -288,7 +288,7 @@ def main() -> int:
                     "ok": True,
                     "detected_providers": providers,
                     "fallback_hint": (
-                        "Configured and ready."
+                        "Configuration detected. Model access has not been tested."
                         if providers
                         else "No external API key detected. Use native Agent image tool (Antigravity/Codex/MCP) or prompt-only mode."
                     ),

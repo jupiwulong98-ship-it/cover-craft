@@ -1,0 +1,4 @@
+interface:
+  display_name: "封面导演"
+  short_description: "从九种真人封面风格中点选或让 AI 自动搭配，输入选题即可设计一张封面"
+  default_prompt: "用 $cover-craft 根据这篇稿子自动选风格，做一张封面。"
